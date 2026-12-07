@@ -65,10 +65,24 @@ for (;;)
 초록색 LED가 약 500ms 간격으로 반전되는 것을 확인하였다.
 
 ## 6. Experimental Evidence
-<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/5aad35f4-9d55-4d1a-b04a-ab662ed082fa" />
 
-<img width="1297" height="952" alt="image" src="https://github.com/user-attachments/assets/70d32ead-022f-4ba0-8ae4-2b2cb8985ff7" />
+### SYS Configuration
+![SYS](images/02_sys_config.png)
 
+### GPIO Configuration
+![GPIO](images/03_gpio_config.png)
+
+### Clock Configuration
+![Clock](images/04_clock_config.png)
+
+### FreeRTOS Configuration
+![FreeRTOS](images/05_freertos_config.png)
+
+### Build Result
+![Build](images/06_build_result.png)
+
+### Execution Result
+![LED](images/07_led_result.jpg)
 
 ## 7. Troubleshooting
 
