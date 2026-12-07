@@ -82,7 +82,7 @@ for (;;)
 ![Build](images/06_build_result.png)
 
 ### Execution Result
-![LED](images/07_led_result.jpg)
+[LED 실행 동영상 보기](images/07_led_result.mp4)
 
 ## 7. Troubleshooting
 
