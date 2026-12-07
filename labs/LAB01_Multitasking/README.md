@@ -141,7 +141,9 @@ osKernelStart();
 
 ### Execution Result
 
-[LED Execution Video](images/03_execution_result.mp4)
+https://github.com/user-attachments/assets/d36aa045-1719-4cc7-b533-c99b8e974919
+
+
 
 ## 10. Key Takeaways
 
