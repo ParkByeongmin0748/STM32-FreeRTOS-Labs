@@ -82,7 +82,9 @@ for (;;)
 ![Build](images/06_build_result.png)
 
 ### Execution Result
-[LED 실행 동영상 보기](images/07_led_result.mp4)
+https://github.com/user-attachments/assets/2c6679d4-4853-4149-89c0-d9ef2de5167b
+
+
 
 ## 7. Troubleshooting
 
