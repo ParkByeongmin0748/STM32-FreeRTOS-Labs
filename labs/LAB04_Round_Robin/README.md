@@ -1,232 +1,270 @@
-LAB03에서는 서로 다른 우선순위를 가진 Task의 실행 방식을 확인했다. LAB04에서는 동일한 우선순위의 Task가 CPU 사용권을 어떻게 나누어 사용하는지 실습한다.
+# LAB 04. Round Robin & Time Slicing
 
-1. 실습 목표
-동일한 우선순위를 가진 Task를 생성하고, Time Slicing 활성화 여부에 따른 스케줄링 동작 차이를 확인한다.
+## 1. Objective
 
-핵심 학습 기술
+동일한 우선순위를 가진 Task를 생성하고,
+Time Slicing 활성화 여부에 따른 CPU 사용권 전환 과정을 이해한다.
 
-Round Robin Scheduling (라운드 로빈 스케줄링)
+osThreadYield()를 활용하여 자발적인 CPU 사용권 양보와
+Tick 기반 자동 스케줄링의 차이를 확인한다.
 
-Time Slicing (시분할)
+## 2. Development Environment
 
-Time Quantum (시간 할당량)
+| Component | Specification |
+|---|---|
+| Board | STM32F429I-DISC1 |
+| MCU | STM32F429ZIT6 |
+| CPU Clock | 72 MHz |
+| IDE | STM32CubeIDE 2.3.0 |
+| RTOS | FreeRTOS |
+| Interface | CMSIS-RTOS V2 |
+| Tick Rate | 1000 Hz |
+| Language | C |
 
-Context Switching (문맥 교환)
+## 3. Requirements
 
-Cooperative Yield (자발적 CPU 양보)
+| ID | Requirement |
+|---|---|
+| REQ-01 | 동일한 우선순위의 Task 2개 생성 |
+| REQ-02 | Blocking Delay 없이 Task 실행 |
+| REQ-03 | Time Slicing 활성화 시 CPU 분배 확인 |
+| REQ-04 | Time Slicing 비활성화 시 동작 비교 |
+| REQ-05 | osThreadYield()를 통한 CPU 사용권 양보 |
 
-2. 요구사항
-ID	요구사항
-REQ-01
-동일한 우선순위의 Task 2개 생성
-REQ-02
-두 Task를 Blocked 상태로 전환하지 않고 실행
-REQ-03
-Time Slicing 활성화 시 CPU 분배 확인
-REQ-04
-Time Slicing 비활성화 시 동작 차이 확인
-REQ-05
-osThreadYield()를 통한 CPU 사용권 양보
-REQ-06
-각 Task의 반복 실행 횟수를 비교
-3. 시스템 설계
-두 Task의 우선순위는 동일하게 설정한다. Scheduler는 Time Slicing을 통해 동일한 우선순위의 실행 가능한 Task에 CPU 사용권을 순차적으로 할당한다.
+## 4. System Architecture
 
-4. Round Robin과 Time Slicing
-Round Robin은 동일한 우선순위의 Task가 순환하면서 실행되는 스케줄링 방식이다.
+```mermaid
+flowchart TD
+    CPU["Cortex-M4 CPU"] --> S["FreeRTOS Scheduler"]
+    T["SysTick - 1000Hz"] --> S
+    S --> G["GreenTask - Normal"]
+    S --> R["RedTask - Normal"]
+    G --> GC["greenCount++"]
+    R --> RC["redCount++"]
+    GC --> LED1["PG13 LED Toggle"]
+    RC --> LED2["PG14 LED Toggle"]
+    style G fill:#16a34a,color:#fff
+    style R fill:#dc2626,color:#fff
+```
 
-Time Slicing은 실행 시간을 일정한 단위로 나누어 Task에 CPU 사용권을 할당하는 방식이다.
+## 5. Task Configuration
 
+| Parameter | GreenTask | RedTask |
+|---|---|---|
+| Priority | osPriorityNormal | osPriorityNormal |
+| Stack Size | 512 Bytes | 512 Bytes |
+| Allocation | Dynamic | Dynamic |
+| GPIO | PG13 | PG14 |
+| Blocking Delay | None | None |
+| Toggle Threshold | 1,000,000 | 1,000,000 |
 
+기존 defaultTask의 우선순위는 Low로 설정한다.
 
+## 6. FreeRTOS Configuration
 
-현재 RTOS Tick Rate는 1000Hz이므로 Tick 간격은 1ms이다.
-
-5. 프로젝트 생성
-STM32CubeMX에서 LAB01 프로젝트를 재사용한다.
-
-File → Open Project → LAB01_Multitasking.ioc
-
-File → Save Project As
-
-항목	설정값
-Project Name
-LAB04_Round_Robin
-Project Path
-C:\STM32\LAB04_Round_Robin
-Toolchain / IDE
-STM32CubeIDE
-Interface
-CMSIS_V2
-6. Task 설정
-FreeRTOS → Tasks and Queues
-
-Parameter	greenTask	redTask
-Priority
-osPriorityNormal
-osPriorityNormal
-Stack Size
-128 Words
-128 Words
-Entry Function
-StartGreenTask
-StartRedTask
-Allocation
-Dynamic
-Dynamic
-기존 defaultTask는 유지하되 우선순위를 Low로 설정한다. 
-
-FreeRTOS 설정
-FreeRTOS → Config parameters
-
-Parameter	Value
-USE_PREEMPTION
-Enabled
-USE_TIME_SLICING
-Enabled
-TICK_RATE_HZ
-1000
-코드 생성 후 FreeRTOSConfig.h에서 설정을 확인한다.
-
-#define configUSE_PREEMPTION  1
+```c
+#define configUSE_PREEMPTION   1
 #define configUSE_TIME_SLICING 1
-7. 코드 구현
-Experiment 01. Time Slicing 활성화
-이번에는 osDelay()를 사용하지 않고 두 Task가 지속적으로 실행되도록 한다.
+#define configTICK_RATE_HZ     ((TickType_t)1000)
+```
 
+RTOS Tick Rate가 1000Hz이므로 Tick 간격은 1ms이다.
 
+Tick은 반복문 실행 횟수가 아닌
+RTOS의 시간 관리 및 스케줄링 기준이다.
 
-전역 변수 선언
+configUSE_TIME_SLICING이 정의되지 않은 경우
+FreeRTOS에서는 기본값으로 1을 사용한다.
 
-main.c의 USER CODE BEGIN PV 영역에 추가한다.
+## 7. Implementation
 
+### Global Variables
+
+```c
 volatile uint32_t greenCount = 0;
 volatile uint32_t redCount = 0;
-GreenTask
+```
 
-void StartGreenTask(void *argument)
-{
-    for (;;)
-    {
-        greenCount++;
+### Experiment 01. Time Slicing Enabled
 
-        if (greenCount % 1000000 == 0)
-        {
-            HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_13);
-        }
-    }
-}
-RedTask
-
-void StartRedTask(void *argument)
-{
-    for (;;)
-    {
-        redCount++;
-
-        if (redCount % 1000000 == 0)
-        {
-            HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_14);
-        }
-    }
-}
-두 Task 모두 무한 반복문을 실행하지만 Time Slicing이 활성화되어 있으므로 두 Task에 CPU 사용권이 분배된다.
-
-LED의 반전 속도는 반복문 실행 속도에 따라 결정된다.
-
-Experiment 02. Time Slicing 비활성화
-FreeRTOSConfig.h에서 다음 설정을 변경한다.
-
-#define configUSE_TIME_SLICING 0
-
-
-나머지 코드는 Experiment 01과 동일하게 유지한다.
-
-Tick에 의한 동일 우선순위 Task의 자동 순환 실행이 비활성화된다. 따라서 CPU 사용권을 양보하지 않는 Task가 계속 실행될 수 있다.
-
-한쪽만 LED가 깜빡인다.
-
-Experiment 03. Yield를 통한 CPU 사용권 양보
-Time Slicing을 비활성화한 상태에서 두 Task에 osThreadYield()를 추가한다.
-
-GreenTask
-
-void StartGreenTask(void *argument)
-{
-    for (;;)
-    {
-        greenCount++;
-
-        if (greenCount % 1000000 == 0)
-        {
-            HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_13);
-
-            osThreadYield();
-        }
-    }
-}
-RedTask
-
-void StartRedTask(void *argument)
-{
-    for (;;)
-    {
-        redCount++;
-
-        if (redCount % 1000000 == 0)
-        {
-            HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_14);
-
-            osThreadYield();
-        }
-    }
-}
-osThreadYield()는 현재 실행 중인 Task가 CPU 사용권을 자발적으로 양보하는 함수
-
-Time Slicing이 비활성화되어 있어도 Task가 명시적으로 CPU 사용권을 양보하므로 두 Task가 번갈아 실행될 수 있다.
-
-8. 실행 결과
-
-실험	Time Slicing	Yeild	실행 결과
-Experiment 01
-ON
-X
-두 Task 실행
-Experiment 02
-OFF
-X
-한 Task가 CPU를 지속 점유할 수 있음
-Experiment 03
-OFF
-O
-두 Task 순환 실행
-9. 핵심 API 및 설정 분석
-1. configUSE_TIME_SLICING
-동일한 우선순위의 Task에 대한 Tick 기반 시분할 스케줄링을 설정하는 매크로이다. 기본값이 1이므로 사용안하고 싶을 때는 명시적으로 작성.
-
+```c
 #define configUSE_TIME_SLICING 1
-2. osThreadYield()
-현재 Task가 다른 동일 우선순위의 실행 가능한 Task에 CPU 사용권을 양보하는 함수이다.
+```
 
-osThreadYield();
-3. osDelay()와 osThreadYield()의 차이
-구분osDelay()osThreadYield()
-구분	osDelay	osThreadYield()
-CPU 사용권 양보
-O
-O
-Blocked 상태 전환
-O (양수 지연)
-X
-시간 대기
-O
-X
-낮은 우선순위 Task 실행 기회
-제공 가능
-일반적으로 제공하지 않음
-주요 목적
-시간 및 주기 관리
-동일 우선순위 Task에 실행 기회 제공
-4. volatile
+**GreenTask**
+
+```c
+void StartGreenTask(void *argument)
+{
+    for (;;)
+    {
+        greenCount++;
+
+        if (greenCount % 1000000 == 0)
+        {
+            HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_13);
+        }
+    }
+}
+```
+
+**RedTask**
+
+```c
+void StartRedTask(void *argument)
+{
+    for (;;)
+    {
+        redCount++;
+
+        if (redCount % 1000000 == 0)
+        {
+            HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_14);
+        }
+    }
+}
+```
+
+두 Task는 Blocking Delay 없이 지속적으로 실행된다.
+
+Time Slicing이 활성화되어 있으므로
+동일한 우선순위의 두 Task에 CPU 사용권이 분배된다.
+
+```mermaid
+flowchart LR
+    G1["GreenTask"] --> R1["RedTask"]
+    R1 --> G2["GreenTask"]
+    G2 --> R2["RedTask"]
+    R2 --> G1
+    style G1 fill:#16a34a,color:#fff
+    style G2 fill:#16a34a,color:#fff
+    style R1 fill:#dc2626,color:#fff
+    style R2 fill:#dc2626,color:#fff
+```
+
+### Experiment 02. Time Slicing Disabled
+
+FreeRTOSConfig.h의 설정을 변경한다.
+
+```c
+#define configUSE_TIME_SLICING 0
+```
+
+Task 코드는 Experiment 01과 동일하게 유지한다.
+
+Tick에 의한 동일 우선순위 Task의 자동 전환이
+비활성화된다.
+
+이번 실험에서는 RedTask가 CPU를 지속적으로
+점유하여 Red LED만 점멸하였다.
+
+### Experiment 03. Cooperative Yield
+
+Time Slicing을 비활성화한 상태에서
+각 Task에 osThreadYield()를 추가한다.
+
+**GreenTask**
+
+```c
+void StartGreenTask(void *argument)
+{
+    for (;;)
+    {
+        greenCount++;
+
+        if (greenCount % 1000000 == 0)
+        {
+            HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_13);
+            osThreadYield();
+        }
+    }
+}
+```
+
+**RedTask**
+
+```c
+void StartRedTask(void *argument)
+{
+    for (;;)
+    {
+        redCount++;
+
+        if (redCount % 1000000 == 0)
+        {
+            HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_14);
+            osThreadYield();
+        }
+    }
+}
+```
+
+각 Task는 100만 회 반복 후 LED를 반전시키고,
+osThreadYield()를 호출하여 CPU 사용권을 양보한다.
+
+Time Slicing이 비활성화되어 있어도
+두 Task가 순환하면서 실행될 수 있다.
+
+## 8. Core RTOS Concepts
+
+| Concept | Description |
+|---|---|
+| Round Robin | 동일 우선순위 Task의 순환 실행 |
+| Time Slicing | Tick 기반 CPU 사용권 분배 |
+| Time Quantum | Task에 할당되는 실행 시간 단위 |
+| Context Switching | 실행 중인 Task의 문맥 교환 |
+| Cooperative Yield | Task의 자발적인 CPU 사용권 양보 |
+
+### osDelay() vs osThreadYield()
+
+| Parameter | osDelay() | osThreadYield() |
+|---|---|---|
+| CPU Yield | Yes | Yes |
+| Blocked State | Yes (Positive Delay) | No |
+| Time Delay | Yes | No |
+| Lower Priority Task Execution | Possible | Generally No |
+| Purpose | Time Management | Cooperative Scheduling |
+
+### volatile
+
+```c
 volatile uint32_t greenCount = 0;
-컴파일러가 해당 변수에 대한 접근을 임의로 생략하는 등의 최적화를 제한하기 위해 사용한다. volatile 자체가 동기화나 원자성을 보장하는 것은 아니다.
+```
+
+컴파일러가 변수 접근을 임의로 생략하는 등의
+최적화를 제한하기 위해 사용한다.
+
+volatile 자체는 원자성 및 동기화를 보장하지 않는다.
+
+## 9. Experimental Comparison
+
+| Experiment | Time Slicing | Yield | LED Behavior |
+|---|---|---|---|
+| 01 | ON | X | Both LEDs Blinking |
+| 02 | OFF | X | Red LED Only |
+| 03 | OFF | O | Both LEDs Blinking |
+
+LED 점멸을 통해 각 Task의 실행 여부를 확인하였다.
+
+실제 Context Switching 간격과 CPU 사용률은
+별도로 측정하지 않았다.
+
+## 10. Experimental Evidence
+
+### Experiment 01. Time Slicing Enabled
+
+[Execution Video](images/01_experiment01.mp4)
+
+## 11. Key Takeaways
+
+- Round Robin Scheduling
+- Tick-based Time Slicing
+- Cooperative Yield
+- Context Switching
+- Task Execution without Blocking Delay
+- FreeRTOS Scheduler Configuration
+
+## 12. References
+
+- [FreeRTOS](https://www.freertos.org/)
+- [STM32CubeIDE](https://www.st.com/en/development-tools/stm32cubeide.html)
