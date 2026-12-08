@@ -180,3 +180,4 @@ https://github.com/user-attachments/assets/b1633ffb-72f6-4bab-b58f-b013c7ae98ae
 
 - [FreeRTOS](https://www.freertos.org/)
 - [STM32CubeIDE](https://www.st.com/en/development-tools/stm32cubeide.html)
+| [LAB02](labs/LAB02_Task_States) | Task State & Lifecycle | Completed |
