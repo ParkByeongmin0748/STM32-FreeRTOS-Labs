@@ -14,9 +14,9 @@ STM32F429I-DISC1 기반 FreeRTOS 실습 및 실시간 임베디드 시스템 연
 
 | LAB | Topic | Status |
 |---|---|---|
-| [00](labs/LAB00_Environment_Setup) | Development Environment Setup | Completed |
-| 01 | Task Creation & Multitasking | Planned |
-| 02 | Task State & Lifecycle | Planned |
+| [00](labs/LAB00_Environment_Setup) | Development Environment Setup | ✅ Completed |
+| [01](labs/LAB01_Multitasking) | Task Creation & Multitasking | ✅ Completed |
+| [02](labs/LAB02_Task_States) | Task State & Lifecycle | ✅ Completed |
 | 03 | Priority-based Scheduling | Planned |
 | 04 | Round Robin & Time Slicing | Planned |
 | 05 | Periodic Task & Tick Management | Planned |
