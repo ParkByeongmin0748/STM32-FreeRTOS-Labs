@@ -462,13 +462,13 @@ ProducerTask의 이벤트 발생 속도가 ConsumerTask의
 ## 10. Experimental Evidence
 
 ### Experiment 01. Task Synchronization
+https://github.com/user-attachments/assets/55951630-764d-444f-8dfd-c137c8034a7d
 
 
-https://github.com/user-attachments/assets/ece4a814-3d54-4302-b510-4ba0a4bdbae5
 
 ### Experiment 02. Blocking
 
-https://github.com/user-attachments/assets/55951630-764d-444f-8dfd-c137c8034a7d
+https://github.com/user-attachments/assets/ece4a814-3d54-4302-b510-4ba0a4bdbae5
 
 
 
