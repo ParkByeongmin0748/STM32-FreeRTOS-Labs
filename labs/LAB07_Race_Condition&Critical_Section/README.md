@@ -352,11 +352,17 @@ Task 실행 순서에 따라 달라질 수 있으며,
 
 ### Experiment 01. Race Condition
 
-![Race Condition](images/01_race_condition.png)
+
+<img width="576" height="456" alt="01_Debug" src="https://github.com/user-attachments/assets/ffece940-fb72-4f8f-a9d1-9a954bf84318" />
+
+
+
 
 ### Experiment 02. Critical Section
 
-![Critical Section](images/02_critical_section.png)
+<img width="565" height="451" alt="02_Debug" src="https://github.com/user-attachments/assets/f2e9f89d-81bc-41e6-be3b-2ee9566ef097" />
+
+
 
 ## 11. Key Takeaways
 
