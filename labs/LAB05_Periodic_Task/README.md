@@ -1,4 +1,3 @@
-
 # LAB 05. Periodic Task & Tick Management
 
 ## 1. Objective
@@ -197,9 +196,13 @@ Jitter까지 제거하는 것은 아니다.
 위 수치는 이상적인 실행 환경을 가정한 이론값이다.
 
 ## 10. Experimental Evidence
-
 - Experiment 01: Periodic Execution without Workload
+https://github.com/user-attachments/assets/93931e21-5f5f-47a3-9c33-e76b968b2847
+
+
+
 - Experiment 02: Periodic Execution with Simulated Workload
+https://github.com/user-attachments/assets/4e7439a6-56b4-47b9-890c-2c40197a7e29
 
 ## 11. Key Takeaways
 
