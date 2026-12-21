@@ -534,9 +534,23 @@ Token을 획득하지 않는 조건에서의 이론적인 비교 결과이다.
 
 ### Experiment 01. Event Counting & Semaphore Full
 
+
+
+<img width="1920" height="1020" alt="01  Debug(Ex01)" src="https://github.com/user-attachments/assets/528a5c64-7f9d-4e1c-9638-00cd284b5160" />
+
 ### Experiment 02. Accumulated Event Processing
 
+
+
+<img width="546" height="460" alt="02  Debug(Ex02)" src="https://github.com/user-attachments/assets/1e91544f-d082-42cc-a7dc-717bda3554f5" />
+
+
 ### Experiment 03. Resource Management
+
+
+
+<img width="1920" height="1020" alt="03  Debug(Ex03)" src="https://github.com/user-attachments/assets/c9af0376-480a-4114-b5e7-5635677590d3" />
+
 
 ## 11. Key Takeaways
 
