@@ -142,16 +142,7 @@ void StartControlTask(void *argument)
 Task가 Suspended 상태로 전환되더라도
 LED는 마지막 GPIO 출력 상태를 유지한다.
 
-## 10. Troubleshooting
-
-### RTOS Scheduler Initialization
-
-- Problem: LED가 점멸하지 않는 현상
-- Suspected Cause: RTOS 초기화 및 Scheduler 시작 코드 누락
-- Solution: osKernelInitialize() 및 osKernelStart() 추가
-- Verification: 재실행 결과 확인 필요
-
-## 11. Experimental Evidence
+## 10. Experimental Evidence
 
 ### Task Configuration
 
@@ -167,7 +158,7 @@ https://github.com/user-attachments/assets/b1633ffb-72f6-4bab-b58f-b013c7ae98ae
 
 
 
-## 12. Key Takeaways
+## 11. Key Takeaways
 
 - FreeRTOS Task State 및 Lifecycle
 - Task State Transition
