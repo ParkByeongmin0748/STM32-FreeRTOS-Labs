@@ -85,16 +85,7 @@ for (;;)
 https://github.com/user-attachments/assets/2c6679d4-4853-4149-89c0-d9ef2de5167b
 
 
-
-## 7. Troubleshooting
-
-### Previous Firmware Execution
-
-- Problem: 이전 프로젝트의 LED 동작이 계속 실행됨
-- Cause: 기존 펌웨어가 MCU의 Flash Memory에 저장되어 있음
-- Solution: 새로운 펌웨어를 다운로드하여 기존 프로그램을 덮어씀
-
-## 8. Key Takeaways
+## 7. Key Takeaways
 
 - STM32 개발 환경 구축
 - FreeRTOS Kernel 초기화 및 태스크 실행
@@ -103,7 +94,7 @@ https://github.com/user-attachments/assets/2c6679d4-4853-4149-89c0-d9ef2de5167b
 - GPIO 기반 하드웨어 제어
 - Flash Programming 및 Debugging
 
-## 9. References
+## 8. References
 
 - [FreeRTOS](https://www.freertos.org/)
 - [STM32CubeIDE](https://www.st.com/en/development-tools/stm32cubeide.html)
