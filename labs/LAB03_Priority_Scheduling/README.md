@@ -150,7 +150,11 @@ GreenTask에 osDelay(500)를 다시 추가하여
 
 
 
-https://github.com/user-attachments/assets/5ac404fb-3084-4129-8e74-b88b95c8353f
+
+
+https://github.com/user-attachments/assets/fb449206-265b-409b-9eb4-de134f0f9990
+
+
 
 
 
