@@ -464,13 +464,18 @@ ProducerTask의 이벤트 발생 속도가 ConsumerTask의
 ### Experiment 01. Task Synchronization
 https://github.com/user-attachments/assets/55951630-764d-444f-8dfd-c137c8034a7d
 
+1. Producer가 1초마다 Semaphore를 전달한다.
+2. Green LED가 반전된다.
+3. Consumer가 Semaphore를 획득한다.
+4. Red LED가 반전된다.
+Consumer가 Producer의 신호에 맞춰 동작하는 Task Synchronization(동기화) 실험.
 
 
 ### Experiment 02. Blocking
 
 https://github.com/user-attachments/assets/ece4a814-3d54-4302-b510-4ba0a4bdbae5
 
-
+두 LED가 거의 동시에 5초마다 반전되는 것이 정상.
 
 
 
@@ -481,8 +486,10 @@ https://github.com/user-attachments/assets/ece4a814-3d54-4302-b510-4ba0a4bdbae5
 https://github.com/user-attachments/assets/2b002dd7-2f0a-4be6-8879-f937c4684079
 
 
-
-
+초록색과 빨간색 LED가 대부분 약 1초 간격으로 반전되며, releaseFail이 계속 증가하면 정상.
+Task	동작 속도
+Producer	100ms마다 Semaphore 전달 시도
+Consumer	약 1000ms마다 Semaphore 획득
 
 
 ### Experiment 04. Semaphore Timeout
@@ -492,7 +499,7 @@ https://github.com/user-attachments/assets/7d9b4347-a0ec-4a0a-977d-2a42b83e5288
 
 
 
-
+두 LED는 약 5초마다 반전되고, 기다리는 동안 timeoutCount가 증가하면 정상.
 
 
 
