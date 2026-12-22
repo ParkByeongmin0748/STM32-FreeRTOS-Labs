@@ -253,7 +253,11 @@ LED 점멸을 통해 각 Task의 실행 여부를 확인하였다.
 
 ### Experiment 01. Time Slicing Enabled
 
-[Execution Video](images/01_experiment01.mp4)
+<img width="555" height="467" alt="image" src="https://github.com/user-attachments/assets/8d2d153f-3dde-4460-b70f-8e7b367227a4" />
+### Experiment 02. Time Slicing Disabled
+<img width="552" height="461" alt="02  Debug" src="https://github.com/user-attachments/assets/1ef6ab20-7d0e-499a-87a0-7a878699fb11" />
+### Experiment 03. osThreadYield()
+<img width="567" height="457" alt="03  Debug" src="https://github.com/user-attachments/assets/6f87bc6c-bdff-4ecd-a2e7-ca261d508ea8" />
 
 ## 11. Key Takeaways
 
