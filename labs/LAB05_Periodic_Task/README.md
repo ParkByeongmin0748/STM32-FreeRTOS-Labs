@@ -201,10 +201,11 @@ Jitter까지 제거하는 것은 아니다.
 
 https://github.com/user-attachments/assets/93931e21-5f5f-47a3-9c33-e76b968b2847
 
-
+LED가 같이 깜빡이는 것을 확인할 수 있다.
 
 - Experiment 02: Periodic Execution with Simulated Workload
 
+Timing Drift가 생겨서 누적 시간 오차가 커진다.
 
 https://github.com/user-attachments/assets/4e7439a6-56b4-47b9-890c-2c40197a7e29
 
