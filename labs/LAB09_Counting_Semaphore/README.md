@@ -538,12 +538,16 @@ Token을 획득하지 않는 조건에서의 이론적인 비교 결과이다.
 
 <img width="1920" height="1020" alt="01  Debug(Ex01)" src="https://github.com/user-attachments/assets/528a5c64-7f9d-4e1c-9638-00cd284b5160" />
 
+Producer는 100ms마다 이벤트를 생성하지만 Consumer는 약 1000ms마다 이벤트를 처리한다. 따라서 이벤트 생성 속도가 처리 속도보다 빠르기 때문에 Semaphore가 최대 용량인 5에 도달하고, 이후 추가적인 이벤트 전달은 실패한다.
+
+
 ### Experiment 02. Accumulated Event Processing
 
 
 
 <img width="546" height="460" alt="02  Debug(Ex02)" src="https://github.com/user-attachments/assets/1e91544f-d082-42cc-a7dc-717bda3554f5" />
 
+Producer가 생성한 5개의 이벤트가 손실 없이 누적되었으며, Consumer가 모든 이벤트를 처리하여 Semaphore Count가 0으로 감소하였다.
 
 ### Experiment 03. Resource Management
 
@@ -551,6 +555,8 @@ Token을 획득하지 않는 조건에서의 이론적인 비교 결과이다.
 
 <img width="1920" height="1020" alt="03  Debug(Ex03)" src="https://github.com/user-attachments/assets/c9af0376-480a-4114-b5e7-5635677590d3" />
 
+
+초기 사용 가능한 자원은 3개이며, 총 4번의 자원 획득을 시도하였다.
 
 ## 11. Key Takeaways
 
