@@ -476,7 +476,12 @@ Consumer가 Producer의 신호에 맞춰 동작하는 Task Synchronization(동�
 https://github.com/user-attachments/assets/ece4a814-3d54-4302-b510-4ba0a4bdbae5
 
 두 LED가 거의 동시에 5초마다 반전되는 것이 정상.
+EXP01에서 Producer의 대기 시간을 변경.
+osDelay(5000);
 
+
+Consumer는 다음 코드에서 기다리고 있음.
+osSemaphoreAcquire(semHandle, osWaitForever);
 
 
 
