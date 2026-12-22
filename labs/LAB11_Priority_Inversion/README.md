@@ -512,13 +512,18 @@ Priority Inheritance는 자원 소유 Task의 작업 시간 자체를 제거하�
 
 Binary Semaphore 환경에서 HighTask의 대기 시간을 확인한다.
 
-![Priority Inversion Debug Result](images/01_Priority_Inversion.png)
+<img width="477" height="451" alt="01  Debug(Ex1)" src="https://github.com/user-attachments/assets/c927f033-7ad2-42c2-a3c2-4394eb23c86c" />
+
+HighTask 대기시간이 약 4초로 오래 기다린다. 
 
 ### Experiment 02. Priority Inheritance
 
 Mutex 환경에서 HighTask의 대기 시간을 확인한다.
 
-![Priority Inheritance Debug Result](images/02_Priority_Inheritance.png)
+
+<img width="477" height="450" alt="02  Debug(Ex2)" src="https://github.com/user-attachments/assets/fcc73b76-8da2-4e9f-94cd-e20cbb2d188f" />
+
+HighTask 대기시간이 약 1.4초로 대폭 감소했다. 
 
 ### Measurement Results
 
