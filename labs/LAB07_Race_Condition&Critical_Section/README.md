@@ -355,7 +355,7 @@ Task 실행 순서에 따라 달라질 수 있으며,
 
 <img width="576" height="456" alt="01_Debug" src="https://github.com/user-attachments/assets/ffece940-fb72-4f8f-a9d1-9a954bf84318" />
 
-
+기대되는 shareCount값은 20000이지만 10000이 나왔다. Race Condition이 발생한 것을 확인 가능하다.
 
 
 ### Experiment 02. Critical Section
