@@ -530,10 +530,13 @@ irqTrace[2] = 3
 nestedDetected = 1
 ```
 
+<img width="551" height="447" alt="01  Debug(EX1)" src="https://github.com/user-attachments/assets/a9787016-93f3-447f-a73b-185a04d0f692" />
+
+
 Expected LED: Green LED ON
 
 <img width="3060" height="4080" alt="01  result" src="https://github.com/user-attachments/assets/e09d102b-dd78-4d20-87f2-5b6d3e854557" />
-<img width="551" height="447" alt="01  Debug(EX1)" src="https://github.com/user-attachments/assets/a9787016-93f3-447f-a73b-185a04d0f692" />
+
 
 
 ### Experiment 02. Same Priority
@@ -548,10 +551,12 @@ irqTrace[2] = 2
 nestedDetected = 0
 ```
 
+<img width="551" height="452" alt="02  Debug(EX2)" src="https://github.com/user-attachments/assets/2d428f9c-1937-4e02-a039-7077fb83afa7" />
+
 Expected LED: Red LED ON
 
 <img width="3060" height="4080" alt="02  result" src="https://github.com/user-attachments/assets/94535148-112e-42d6-aea4-f9b0a84f009c" />
-<img width="551" height="452" alt="02  Debug(EX2)" src="https://github.com/user-attachments/assets/2d428f9c-1937-4e02-a039-7077fb83afa7" />
+
 
 
 ## 11. Key Takeaways
