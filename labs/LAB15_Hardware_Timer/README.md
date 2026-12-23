@@ -371,11 +371,13 @@ Semaphore 이벤트가 정상적으로 처리되고 추가 이벤트가 대기 �
 
 ### Experiment 01. 500ms Timer Interrupt
 
-![500ms Timer Interrupt](images/01_Timer_500ms.png)
+<img width="687" height="471" alt="02  Debug(Ex1)" src="https://github.com/user-attachments/assets/54a8bcd7-40bc-479d-a491-c67ed4edb270" />
+
 
 ### Experiment 02. 250ms Timer Interrupt
 
-![250ms Timer Interrupt](images/02_Timer_250ms.png)
+<img width="692" height="471" alt="03  Debug(Ex2)" src="https://github.com/user-attachments/assets/b4bc1ca9-dea2-49ef-b0a3-7ffa3bb0c062" />
+
 
 ### Hardware Demonstration
 
