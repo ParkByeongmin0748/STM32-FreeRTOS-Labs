@@ -381,7 +381,11 @@ Semaphore 이벤트가 정상적으로 처리되고 추가 이벤트가 대기 �
 
 ### Hardware Demonstration
 
-[Execution Video](images/03_Result.mp4)
+
+
+https://github.com/user-attachments/assets/a639505a-1809-47a3-8ada-84b572dd9eec
+
+
 
 ## 11. Key Takeaways
 
