@@ -620,19 +620,36 @@ Binary Semaphore가 가득 찬 경우 Release가 실패할 수 있으며, 디바
 
 ### Experiment 01. GPIO Polling
 
-![Polling Result](images/01_Polling.png)
+<img width="501" height="452" alt="01  Debug(Ex1)" src="https://github.com/user-attachments/assets/efb3cd2d-3e1a-46af-9844-6f4ab98882a8" />
+
+파란색 USER 버튼 누르면 Green LED가 반전된다.
+Red LED는 500ms마다 반전된다.
+버튼을 누르지 않아도 pollCount는 계속 증가한다.
+
+10ms마다 버튼 상태를 확인하므로 초당 약 100회의 Polling이 발생한다.
+
 
 ### Experiment 02. GPIO Interrupt
 
-![GPIO Interrupt Result](images/02_GPIO_Interrupt.png)
+<img width="680" height="460" alt="02  Debug(Ex2)" src="https://github.com/user-attachments/assets/91beda99-dbc7-4332-918a-075c51ac2a6f" />
 
-### Experiment 03. Software Debouncing
+GPIO 인터럽트가 20회 발생하였으며, ISR에서 Semaphore를 20회 정상적으로 전달.
 
-![Debouncing Result](images/03_Debouncing.png)
 
-### Experiment 04. External TACT Switch
+### Experiment 03 & 04 Software Debouncing, External TACT Switch
 
-![External Switch Configuration](images/04_External_Switch.png)
+외부 TACT스위치를 사용
+<img width="2252" height="4000" alt="04  Hardware(EX4)" src="https://github.com/user-attachments/assets/2e9bd273-fa67-4fd1-8a10-1bdaa0000177" />
+
+
+
+
+<img width="685" height="461" alt="03  Debug(EX4)" src="https://github.com/user-attachments/assets/22b3b6e0-2147-4749-8928-bf0e222a4c88" />
+
+전체 ISR 호출 횟수는 33이지만 유효 이벤트 전달 횟수는31이다. -> 디바운싱으로 이벤트 2개가 제거되었다.
+
+
+
 
 ## 11. Key Takeaways
 
