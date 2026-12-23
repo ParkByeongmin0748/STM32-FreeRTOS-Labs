@@ -638,8 +638,11 @@ ControlTask 실행 횟수가 60+30 = 90회가 되었다.
 
 ### Experiment 04. Task Notification
 
+<img width="562" height="462" alt="image" src="https://github.com/user-attachments/assets/e53aabc8-9e13-4a8d-bbd4-46cf733f24ba" />
 
-위 EXP03과 동일하게 잘 나옴.
+
+위 EXP01과 동일하게 잘 나옴.
+
 별도의 Event Group 없이 ControlTask에 직접 이벤트가 전달되는지 확인한다.
 
 
