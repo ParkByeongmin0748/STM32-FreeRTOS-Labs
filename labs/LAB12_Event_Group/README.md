@@ -610,25 +610,39 @@ Task Notification은 별도의 동기화 객체를 생성할 필요가 없어 �
 
 두 이벤트가 모두 발생할 때 ControlTask가 실행되는지 확인한다.
 
-![Wait All Result](images/01_Wait_All.png)
+<img width="491" height="466" alt="01  Debug(Ex1)" src="https://github.com/user-attachments/assets/e72fcfeb-73a6-441e-83ea-57f84a1689f7" />
+
+ControlTask는 osFlagWaitAll 조건을 사용하므로 Sensor와 Comm 이벤트가 모두 발생해야 실행.
+60초 동안 Sensor 이벤트는 60회 Comm 이벤트는 30회
+-> ControlTask는 30회 실행
+receivedFlags가 3이라는 것은 Bit 0 과 Bit 1이 모두 설정된 이벤트를 수신했음을 의미
 
 ### Experiment 02. Wait Any
 
 하나 이상의 이벤트가 발생하면 ControlTask가 실행되는지 확인한다.
 
-![Wait Any Result](images/02_Wait_Any.png)
+<img width="496" height="462" alt="02  Debug(Ex2)" src="https://github.com/user-attachments/assets/4356f4f7-58aa-490d-aaf1-36de92ef1d92" />
+
+둘 중 하나 이벤트만 발생해도 실행
+ControlTask 실행 횟수가 60+30 = 90회가 되었다.
+
 
 ### Experiment 03. Bit Masking
 
 수신한 Event Flag에 따라 이벤트 종류별로 처리 횟수가 증가하는지 확인한다.
 
-![Bit Masking Result](images/03_Bit_Masking.png)
+<img width="480" height="461" alt="03  Debug(Ex3)" src="https://github.com/user-attachments/assets/1ed9b3c2-c411-4864-8984-d89da2895704" />
+
+
+센서이벤트 60회와 통신 이벤트 30회가 각각 처리되었으며, 발생 횟수와 처리횟수가 일치.
 
 ### Experiment 04. Task Notification
 
+
+위 EXP03과 동일하게 잘 나옴.
 별도의 Event Group 없이 ControlTask에 직접 이벤트가 전달되는지 확인한다.
 
-![Task Notification Result](images/04_Task_Notification.png)
+
 
 ## 11. Key Takeaways
 
