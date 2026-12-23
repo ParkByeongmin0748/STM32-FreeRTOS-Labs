@@ -369,7 +369,8 @@ Timer Service Task의 스케줄링 지연 등에 따라 실제 관찰값은 달�
 - Green LED
 - Red LED
 
-![Software Timer Result](images/01_Software_Timer.png)
+<img width="702" height="452" alt="01  Debug(EX1)" src="https://github.com/user-attachments/assets/8e835287-c7b9-421a-ac16-46cff04ed8cf" />
+
 
 ### Experiment 02. Timer Stop & Restart
 
@@ -379,11 +380,18 @@ Timer Service Task의 스케줄링 지연 등에 따라 실제 관찰값은 달�
 - Green LED 반전 정지
 - 재시작 후 Timer 주기 변화
 
-![Timer Stop and Restart](images/02_Stop_Restart.png)
 
-### Hardware Demonstration
+https://github.com/user-attachments/assets/d1f2b77b-fe5a-48a7-8dc8-0a9796082b73
 
-[Execution Video](images/03_Result.mp4)
+
+초록색 LED가 500ms마다 반전
+
+3초 후 빨간색 LED 점등 유지
+
+5.25초 후 초록색 LED 반전 정지
+
+2초 후 초록색 LED가 250ms 간격으로 반전 재개
+
 
 ## 11. Key Takeaways
 
