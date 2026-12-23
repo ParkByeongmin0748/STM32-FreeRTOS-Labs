@@ -386,6 +386,12 @@ Semaphore 이벤트가 정상적으로 처리되고 추가 이벤트가 대기 �
 https://github.com/user-attachments/assets/a639505a-1809-47a3-8ada-84b572dd9eec
 
 
+EXP02를 코드로 구현했을 때의 모습 
+
+초록색 LED는 0.25초 간격으로 전환 (Hardware Timer방식)
+
+빨간색 LED는 1초 간격으로 전환 (osDelay()방식)
+
 
 ## 11. Key Takeaways
 
