@@ -717,24 +717,24 @@ void StartDefaultTask(void *argument)
 /* USER CODE END Header_StartGreenTask */
 void StartGreenTask(void *argument)
 {
-	osDelay(5250);
-	osTimerStop(periodicTimerHandle);
-	osDelay(2000);
-	osTimerStart(periodicTimerHandle, 250);
-  /* USER CODE BEGIN StartGreenTask */
-	HAL_GPIO_WritePin(GPIOG,GPIO_PIN_13 | GPIO_PIN_14, GPIO_PIN_RESET);
-	if(osTimerStart(periodicTimerHandle, 500)!=osOK){
-		Error_Handler();
-	}
-	if(osTimerStart(oneShotTimerHandle, 3000)!=osOK){
-		Error_Handler();
-	}
-  /* Infinite loop */
-  for(;;)
-  {
-    osDelay(1000);
-  }
-  /* USER CODE END StartGreenTask */
+    HAL_GPIO_WritePin(GPIOG,
+        GPIO_PIN_13 | GPIO_PIN_14, GPIO_PIN_RESET);
+
+    osTimerStart(periodicTimerHandle, 500);
+    osTimerStart(oneShotTimerHandle, 3000);
+
+    osDelay(5250);
+
+    osTimerStop(periodicTimerHandle);
+
+    osDelay(2000);
+
+    osTimerStart(periodicTimerHandle, 250);
+
+    for (;;)
+    {
+        osDelay(1000);
+    }
 }
 
 /* PeriodicCallback function */
